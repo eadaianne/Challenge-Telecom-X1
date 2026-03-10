@@ -57,4 +57,24 @@ Seu desafio será coletar, tratar e analisar os dados, utilizando Python e suas 
 
     A criação dessa feature permite observar o comportamento de cobrança de forma mais granular e pode ajudar a identificar padrões associados ao churn.
 
-6.
+6. **Análise Descritiva dos Dados**
+
+Nesta etapa foi realizada uma análise descritiva das variáveis numéricas do dataset com o objetivo de compreender melhor a distribuição dos dados.
+
+Foram calculadas métricas estatísticas como:
+
+- média
+- mediana
+- desvio padrão
+- valores mínimos e máximos
+- quartis
+
+Essas métricas ajudam a identificar padrões gerais no comportamento dos clientes e possíveis valores extremos que possam impactar a análise.
+
+7. **Relatório final**
+
+## Tecnologias utilizadas
+- Python
+- Pandas
+- Seaborn
+- Mathplotlib
