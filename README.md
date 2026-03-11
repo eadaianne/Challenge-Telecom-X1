@@ -1,80 +1,85 @@
-# Challenge Telecom X
+# Telecom X — Análise e Previsão de Churn
 
-Desafio da trilha Aprendendo a fazer ETL, programa ONE, turma G9.
+Projeto desenvolvido no programa **Oracle Next Education (ONE)** com o objetivo de analisar os fatores associados à evasão de clientes (churn) e desenvolver modelos capazes de prever quais clientes possuem maior probabilidade de cancelamento.
 
-## Contexto
+A evasão de clientes é um desafio importante para empresas de telecomunicações, pois impacta diretamente a receita e a retenção de clientes.
 
-Para esse desafio, você foi contratado como assistente de análise de dados na Telecom X e fará parte do projeto **"Churn de Clientes"**. A empresa enfrenta um alto índice de cancelamentos e precisa entender os fatores que levam à perda de clientes.
+O projeto foi dividido em **duas etapas principais: análise exploratória e modelagem preditiva.**
 
-Seu desafio será coletar, tratar e analisar os dados, utilizando Python e suas principais bibliotecas para extrair insights valiosos. A partir da sua análise, os demais colegas da  equipe de Data Science poderá avançar para modelos preditivos e desenvolver estratégias para reduzir a evasão.
+---
 
-## Passos para a solução
+# Etapa 1 — Análise Exploratória de Dados (EDA)
 
-1. **Extração dos dados**
-    Importação dos dados em JSON da API da Telecom X.
+Nesta etapa foi realizada a preparação e exploração dos dados para identificar padrões associados ao churn.
 
-2. **Exploração inicial**
-    Nesta etapa analisamos a estrutura da base de dados para entender:
+Principais atividades:
 
-    - quantidade de registros
-    - tipos de variáveis
-    - possíveis valores ausentes
-    - estrutura das colunas
+- Importação de dados em JSON a partir de uma API
+- Normalização da estrutura dos dados
+- Limpeza e tratamento de valores ausentes
+- Criação de novas variáveis
+- Análise exploratória com visualizações
 
-3. **Normalização dos dados JSON**
-    Durante a verificação da qualidade dos dados foi identificado que algumas colunas continham estruturas aninhadas (dicionários), provenientes do formato JSON original da API.
+Principais insights:
 
-    Para facilitar a análise, os dados foram normalizados utilizando a função `pd.json_normalize()`, que transforma essas estruturas em colunas tabulares.
+- Clientes com **contratos mensais** apresentam maior taxa de evasão
+- Clientes com **menor tempo de permanência** cancelam com mais frequência
+- **Mensalidades mais altas** estão associadas a maior churn
 
-    Essa etapa é importante para garantir que cada variável esteja representada em uma coluna independente, permitindo análises e manipulações adequadas dos dados.
+Notebook:  
+`notebooks/telecomX.ipynb`
 
-4. **Verificação e ajuste da qualidade dos dados**
-    Antes de iniciar a análise exploratória, é importante verificar a qualidade dos dados disponíveis.
+---
 
-    Nesta etapa são analisados possíveis problemas que possam comprometer a análise, como:
+# Etapa 2 — Modelagem Preditiva
 
-    - valores ausentes
-    - registros duplicados
-    - inconsistências nos tipos de dados
-    - possíveis problemas de formatação
-    - categorias inconsistentes
+Na segunda etapa foram treinados modelos de machine learning para prever a evasão de clientes.
 
-    Esse processo garante que os dados estejam confiáveis para as etapas seguintes da análise.
+Principais etapas:
 
-    **Tratamento de valores ausentes na variável Churn**
+- Encoding de variáveis categóricas
+- Padronização de dados
+- Separação entre treino e teste
+- Treinamento de modelos de classificação
+- Avaliação de desempenho
 
-    Durante a análise foi identificado que a coluna **Churn** possuía registros com valores vazios.  
-    Esses valores não foram detectados inicialmente como nulos, pois estavam representados como strings vazias no dataset.
+Modelos utilizados:
 
-    Para corrigir esse problema, os espaços em branco foram removidos e os valores vazios foram convertidos para `NaN`.  
-    Em seguida, os registros sem informação de churn foram removidos, garantindo maior consistência para a análise.
+- Regressão Logística
+- Random Forest
 
-5. **Criação da variável Contas_Diarias**
+Os modelos apresentaram **acurácia próxima de 80%**, indicando boa capacidade de identificar padrões de churn.
 
-    Para enriquecer a análise, foi criada uma nova variável chamada **Contas_Diarias**, que representa o valor médio diário pago pelo cliente.
+Notebook:  
+`notebooks/telecomX - parte 2.ipynb`
 
-    Essa variável foi calculada a partir do faturamento mensal (`Charges_Monthly`), dividindo o valor por 30 dias.
+---
 
-    A criação dessa feature permite observar o comportamento de cobrança de forma mais granular e pode ajudar a identificar padrões associados ao churn.
+# Principais Fatores de Churn
 
-6. **Análise Descritiva dos Dados**
+A análise indicou que os fatores mais associados à evasão são:
 
-Nesta etapa foi realizada uma análise descritiva das variáveis numéricas do dataset com o objetivo de compreender melhor a distribuição dos dados.
+- Tipo de contrato
+- Tempo de permanência do cliente
+- Valor da cobrança mensal
+- Tipo de serviço de internet
 
-Foram calculadas métricas estatísticas como:
+Clientes com **contratos mensais e menor tempo de relacionamento** apresentam maior probabilidade de cancelamento.
 
-- média
-- mediana
-- desvio padrão
-- valores mínimos e máximos
-- quartis
+---
 
-Essas métricas ajudam a identificar padrões gerais no comportamento dos clientes e possíveis valores extremos que possam impactar a análise.
+# Tecnologias Utilizadas
 
-7. **Relatório final**
-
-## Tecnologias utilizadas
 - Python
 - Pandas
+- NumPy
+- Matplotlib
 - Seaborn
-- Mathplotlib
+- Scikit-learn
+- Jupyter Notebook
+
+---
+
+# Conclusão
+
+A análise de dados e os modelos preditivos permitiram identificar padrões importantes associados à evasão de clientes. Esses resultados podem auxiliar a empresa a desenvolver estratégias de retenção mais eficazes e identificar clientes com maior risco de cancelamento.
